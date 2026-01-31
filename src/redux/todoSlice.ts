@@ -20,17 +20,35 @@ const todoSlice = createSlice({
         completed: false,
       });
     },
+
     toggleTodo: (state, action: PayloadAction<string>) => {
       const todo = state.todos.find(t => t.id === action.payload);
       if (todo) {
         todo.completed = !todo.completed;
       }
     },
+
+    updateTodo: (
+      state,
+      action: PayloadAction<{ id: string; title: string }>
+    ) => {
+      const todo = state.todos.find(t => t.id === action.payload.id);
+      if (todo) {
+        todo.title = action.payload.title;
+      }
+    },
+
     deleteTodo: (state, action: PayloadAction<string>) => {
       state.todos = state.todos.filter(t => t.id !== action.payload);
     },
   },
 });
 
-export const { addTodo, toggleTodo, deleteTodo } = todoSlice.actions;
+export const {
+  addTodo,
+  toggleTodo,
+  updateTodo,
+  deleteTodo,
+} = todoSlice.actions;
+
 export default todoSlice.reducer;
